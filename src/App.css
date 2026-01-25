@@ -1,0 +1,311 @@
+:root {
+  /* ===== Primary Brand Colors ===== */
+  --color-primary: #1e1e2c; /* Main turquoise/teal */
+  --color-primary-light: #79cdc3; /* Soft light teal for hover or backgrounds */
+  --color-primary-bg:#1E1E2C; /*background color*/
+  /* ===== Secondary Accent Colors ===== */
+  --color-secondary: #202224; /* Slightly bluish complementary accent */
+  --color-hover-bg: #f3f4f6;
+
+  /* ===== Status Colors ===== */
+  --color-complete: #27ae60; /* Green badges, success indicators */
+  --color-pending: #fcbe2d; /* Yellow/orange warning */
+  --color-cancel: #fd5454; /* Red error/alert */
+  --color-claim-disabled: #97979766; /* Light gray Disabled color */
+  --color-form-label: #8a8a8a;
+  --color-form-error:  #dc2626; 
+  --radial-green: radial-gradient(circle,rgba(139, 141, 143, 1) 0%, rgba(238, 238, 238, 1) 35%, rgba(228, 229, 229, 1) 44%, rgba(139, 141, 143, 1) 100%);
+
+  /* ===== Text Colors ===== */
+  --color-text-primary: #00b69b; /* Main text color */
+  --color-text-secondary: #202224; /* Muted/secondary text */
+  --color-text-light: #ffffff; /* Light text on dark backgrounds */
+  --color-app-link:  #61dafb; /* App-link-color */
+  /* Table-specific colors */
+  --color-table-header-bg: #f4f5f7; /* soft teal-gray background */
+  --color-table-row-hover-bg: #f29f6733; /* optional hover background */
+  --search-bar-bg: #F4F5F7; /* search-bar-background color */
+
+  /* ===== Backgrounds ===== */
+  --color-bg: #ffffff; /* Main page background */
+  --color-bg-alt: #ffffff; /* Cards, panels */
+  --color-hover-text:#f87171; /*hover color */
+  /* ===== Borders ===== */
+  --color-border: #e5e7eb; /* Light gray borders */
+  --color-divider: #979797; /* Divider lines */
+  --color-circle:#F29F67;
+  /* ===== Shadows & Highlights ===== */
+  --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  /* Hover shadow — slightly deeper than shadow-md (like shadow-lg) */
+  --shadow-hover: 0 10px 15px rgba(0, 0, 0, 0.15);
+
+  /* ===== Font Sizes ===== */
+  --text-xxs: 9px; /* Extra small captions, badges */
+  --text-xs: 12px; /* Small helper text, meta info */
+  --text-sm: 14px; /* Default body text */
+  --text-base: 16px; /* Slightly larger body or subtitle */
+  --text-lg: 18px; /* Section headers, emphasis */
+  --text-xl: 20px; /* Card titles, strong headings */
+  --text-2xl: 24px; /* Page headings */
+  --text-3xl: 28px; /* page title */
+
+  /* ===== Font Weights ===== */
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  --radius-card: 14px; /* Card corners */
+  --radius-button: 9999px; /* Full pill shape */
+  --radius-input: 10px; /* (optional) input fields */
+  --radius-button2: 6px; /* (optional) dialogs/modals */
+  --radius-tableradius: 12px;
+  /* table profilepicsize */
+  --profile-size: 2.5rem;
+}
+
+/* body {
+  @apply font-sans;
+} */
+
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+.table-profile-size {
+  width: var(--profile-size);
+  height: var(--profile-size);
+}
+/* Global Table Row Padding */
+.table-row-padding {
+  padding: 0.3rem 0.3rem; /* py-2 = 0.5rem, px-2 = 0.5rem */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color:var(--color-primary-bg,#1E1E2C);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color:var(--color-text-light, #ffffff);
+}
+
+.App-link {
+  color: var(--color-app-link,  #61dafb);
+}
+
+.btn-primary {
+  padding: 0.5rem 1.25rem; /* py-2 px-5 */
+  font-size: var(--text-sm, 14px); /* text-sm */
+  font-weight: var(--font-semibold, 600); /* md:font-semibold */
+  border-radius: var(--primary-button-radius, 8px); /* custom variable */
+  background-color: var(--primary-color, #1e1e2c); /* fallback color */
+  color:var(--color-text-light, #ffffff);
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.form-label-1 {
+  color: var(--color-text-secondary, #202224);
+  font-size: var(--text-sm, 14px); /* small (≈14px) */
+  font-weight:var(--font-medium, 500);
+}
+
+/* Error message style */
+.form-error {
+  color: var(--color-form-error,  #dc2626); /* Tailwind red-600 */
+  font-size: var(--text-xs, 12px ); /* extra small (≈12px) */
+  margin-top: 4px;
+  display: block;
+}
+
+/* 🔴 Cancel Button */
+.btn-cancel {
+  padding: 0.5rem 1.5rem; /* py-2 px-6 */
+  background-color: var(--color-cancel, #fd5454);
+  color: var(--color-text-light #ffffff);
+  border-radius: 9999px; /* rounded-full */
+  font-size:  var(--text-sm, 14px); /* text-sm */
+  font-weight:var(--font-semibold, 600) ; /* font-semibold */
+  transition: background-color 0.3s ease;
+}
+
+.btn-cancel:hover {
+  background-color:var( --color-hover-text,#f87171); /* hover:bg-red-400 */
+}
+
+/* 🟢 Save Button */
+.btn-save {
+  padding: 0.5rem 2rem; /* py-2 px-8 */
+  background-color: var(--color-primary, #009688); /* or your primary */
+  color: var(--color-text-light, #ffffff);
+  border-radius: 9999px;
+  font-size:  var(--text-sm, 14px); /* text-sm */
+  font-weight: var(--font-semibold, 600) ; /* font-semibold */
+  transition: background-color 0.3s ease;
+}
+
+.btn-save:hover {
+  background-color:var(--color-primary, #009688) ; /* hover:bg-teal-500 */
+}
+
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Success Message Styles */
+.success-container {
+  text-align: center;
+  padding: 60px 20px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.success-icon {
+  display: inline-block;
+  margin-bottom: 24px;
+  animation: scaleIn 0.6s ease-out;
+}
+
+.success-title {
+  font-size: var( --text-3xl, 28px); /* page title */
+  font-weight: var( --font-bold, 700);
+  color: var(--color-text-secondary, #202224);
+  margin-bottom: 12px;
+}
+
+.success-message {
+  font-size: var( --text-base, 16px); /* Slightly larger body or subtitle */;
+  color: var(--color-form-label, #8a8a8a);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.success-button {
+  padding: 12px 32px;
+  background-color: var(--color-complete, #27ae60 );
+  color:var(--color-text-light, #ffffff);
+  border: none;
+  border-radius: 8px;
+  font-size: var(--text-sm, 14px);
+  font-weight: var(--font-semibold,600);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.success-button:hover {
+  background-color:var(--color-complete, #27ae60 );
+}
+
+.success-button:active {
+  transform: scale(0.98);
+}
+.search-bar-bg{
+  border: black;
+  --tw-bg-opacity:1;
+  background-color: var(--search-bar-bg, #F4F5F7) ;
+}
+/* ===== Sidebar Menu Styling ===== */
+.menu {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Hover effect */
+.menu:hover {
+  background-color: var(--color-primary, #1e1e2c);
+  color: var(--color-text-light, #ffffff);
+}
+
+/* Active (clicked) state */
+.menu.active {
+  background-color: var(--color-primary, #1e1e2c);
+  color: var(--color-text-light, #ffffff);
+}
+
+/* Make SVG icons follow text color */
+.menu svg path {
+  fill: currentColor;
+}
+
+
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+
+
